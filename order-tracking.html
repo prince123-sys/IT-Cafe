@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Cafe | Order Tracking</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/checkout.css" />
+    <script src="js/products.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/tracking.js" defer></script>
+</head>
+
+<body>
+    <header class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo"><i class="fas fa-utensils" style="color:var(--secondary);"></i> IT
+                <span>Cafe</span></a>
+        </div>
+        <nav class="navbar-center" aria-label="Primary Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="order-tracking.html" class="active">Track Order</a></li>
+            </ul>
+        </nav>
+        <div class="navbar-right">
+            <a href="menu.html" class="icon" aria-label="Search menu"><i class="fas fa-search"></i></a>
+            <a href="cart.html" class="icon cart-icon" aria-label="Shopping cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+            <a href="order-now.html" class="btn order-now">Order Now</a>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1 class="section-title">Track Your Order</h1>
+            <p class="section-subtitle">Real-time status stages ready for admin-controlled updates.</p>
+        </section>
+
+        <div class="tracking-container">
+            <section class="order-summary" id="order-summary">
+                <h2>Order Details</h2>
+                <div class="confirm-details-grid" style="margin-top:1rem;margin-bottom:0;">
+                    <div class="confirm-detail-item">
+                        <span>Order ID</span>
+                        <strong id="order-id">-</strong>
+                    </div>
+                    <div class="confirm-detail-item">
+                        <span>Customer</span>
+                        <strong id="cust-name">-</strong>
+                    </div>
+                    <div class="confirm-detail-item">
+                        <span>Date</span>
+                        <strong id="order-date">-</strong>
+                    </div>
+                    <div class="confirm-detail-item">
+                        <span>Total</span>
+                        <strong id="order-total" style="color:var(--secondary);">-</strong>
+                    </div>
+                    <div class="confirm-detail-item">
+                        <span>Delivery Method</span>
+                        <strong id="delivery-method">-</strong>
+                    </div>
+                    <div class="confirm-detail-item">
+                        <span>Current Status</span>
+                        <strong id="current-status-label">-</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="timeline-card">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+                    <div>
+                        <h2 style="margin:0;">Order Progress</h2>
+                        <p style="font-size:0.85rem;color:var(--muted);">Controlled demo simulation (in production,
+                            updated by restaurant staff).</p>
+                    </div>
+                    <button type="button" class="btn primary btn-sm" id="advance-status-btn">Simulate Next
+                        Stage</button>
+                </div>
+
+                <div class="timeline" id="timeline">
+                    <div class="step" data-status="placed">
+                        <div class="icon"><i class="fas fa-receipt"></i></div>
+                        <span>Order Placed</span>
+                    </div>
+                    <div class="step" data-status="confirmed">
+                        <div class="icon"><i class="fas fa-check"></i></div>
+                        <span>Order Confirmed</span>
+                    </div>
+                    <div class="step" data-status="preparing">
+                        <div class="icon"><i class="fas fa-utensils"></i></div>
+                        <span>Preparing Food</span>
+                    </div>
+                    <div class="step" data-status="ready">
+                        <div class="icon"><i class="fas fa-truck"></i></div>
+                        <span id="stage-4-label">Out for Delivery</span>
+                    </div>
+                    <div class="step" data-status="delivered">
+                        <div class="icon"><i class="fas fa-home"></i></div>
+                        <span>Delivered</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="order-history" id="order-history">
+                <h2>Order History</h2>
+                <div id="history-items" style="margin-top:0.75rem;"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom">&copy; 2026 IT Cafe. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toast-message"></span>
+    </div>
+</body>
+
+</html>

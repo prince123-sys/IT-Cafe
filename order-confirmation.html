@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Cafe | Order Confirmation</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/checkout.css" />
+    <script src="js/products.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/confirmation.js" defer></script>
+</head>
+
+<body>
+    <header class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo"><i class="fas fa-utensils" style="color:var(--secondary);"></i> IT
+                <span>Cafe</span></a>
+        </div>
+        <nav class="navbar-center" aria-label="Primary Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="order-tracking.html">Track Order</a></li>
+            </ul>
+        </nav>
+        <div class="navbar-right">
+            <a href="menu.html" class="icon" aria-label="Search menu"><i class="fas fa-search"></i></a>
+            <a href="cart.html" class="icon cart-icon" aria-label="Shopping cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+            <a href="order-now.html" class="btn order-now">Order Now</a>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1 class="section-title">Order Confirmation</h1>
+            <p class="section-subtitle">Thank you for ordering with IT Cafe.</p>
+        </section>
+
+        <div class="container">
+            <section class="confirm-container" id="confirm-container">
+                <div class="confirm-header">
+                    <div class="confirm-icon"><i class="fas fa-check"></i></div>
+                    <h2>Thank you, <span id="cust-name"></span>!</h2>
+                    <p style="color:var(--muted);">Your order <strong id="order-id"
+                            style="color:var(--primary);"></strong> has been placed.</p>
+                </div>
+
+                <div class="confirm-details-grid">
+                    <div class="confirm-detail-item">
+                        <span>Order Date</span>
+                        <strong id="order-date"></strong>
+                    </div>
+                    <div class="confirm-detail-item">
+                        <span>Phone</span>
+                        <strong id="cust-phone"></strong>
+                    </div>
+                    <div class="confirm-detail-item">
+                        <span>Delivery Method</span>
+                        <strong id="delivery-method"></strong>
+                    </div>
+                    <div class="confirm-detail-item">
+                        <span>Address</span>
+                        <strong id="cust-address"></strong>
+                    </div>
+                    <div class="confirm-detail-item">
+                        <span>Payment Method</span>
+                        <strong id="payment-method"></strong>
+                    </div>
+                    <div class="confirm-detail-item">
+                        <span>Total Amount</span>
+                        <strong id="order-total" style="color:var(--secondary);"></strong>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom:0.75rem;">Ordered Items</h3>
+                <div id="confirmed-items"
+                    style="margin-bottom:1.75rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);"></div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+                    <a href="order-tracking.html" class="btn primary"><i class="fas fa-map-marked-alt"></i> Track Your
+                        Order</a>
+                    <a href="menu.html" class="btn outline">Order More Food</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom">&copy; 2026 IT Cafe. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toast-message"></span>
+    </div>
+</body>
+
+</html>

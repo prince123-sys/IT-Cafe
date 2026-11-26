@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Cafe | Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/menu.css" />
+    <script src="js/products.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/menu.js" defer></script>
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo"><i class="fas fa-utensils" style="color:var(--secondary);"></i> IT <span>Cafe</span></a>
+        </div>
+        <nav class="navbar-center" aria-label="Primary Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="order-tracking.html">Track Order</a></li>
+            </ul>
+        </nav>
+        <div class="navbar-right">
+            <a href="menu.html" class="icon" aria-label="Search menu"><i class="fas fa-search"></i></a>
+            <a href="cart.html" class="icon cart-icon" aria-label="Shopping cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+            <a href="order-now.html" class="btn order-now">Order Now</a>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1 class="section-title">Explore Our Delicious Menu</h1>
+            <p class="section-subtitle">Freshly prepared dishes with transparent NPR pricing.</p>
+        </section>
+
+        <div class="container" style="padding-bottom:4rem;">
+            <section class="menu-controls" aria-label="Menu search and sorting">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search pizza, momo, burger, coffee..." class="search-bar" aria-label="Search food items" />
+                </div>
+                <select id="sort-select" class="sort-select" aria-label="Sort menu items">
+                    <option value="default">Sort By: Default</option>
+                    <option value="popularity">Popularity</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </section>
+
+            <section class="category-filters" aria-label="Food categories">
+                <button type="button" class="category-btn active" data-category="All">All Items</button>
+                <button type="button" class="category-btn" data-category="Pizza">Pizza</button>
+                <button type="button" class="category-btn" data-category="Burger">Burger</button>
+                <button type="button" class="category-btn" data-category="Momo">Momo</button>
+                <button type="button" class="category-btn" data-category="Chowmein">Chowmein</button>
+                <button type="button" class="category-btn" data-category="Snacks">Snacks</button>
+                <button type="button" class="category-btn" data-category="Drinks">Drinks</button>
+            </section>
+
+            <section class="product-grid" id="product-grid" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom">&copy; 2026 IT Cafe. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toast-message"></span>
+    </div>
+</body>
+</html>

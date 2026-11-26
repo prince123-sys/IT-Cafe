@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Cafe | Payment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/checkout.css" />
+    <script src="js/products.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/payment.js" defer></script>
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo"><i class="fas fa-utensils" style="color:var(--secondary);"></i> IT <span>Cafe</span></a>
+        </div>
+        <nav class="navbar-center" aria-label="Primary Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="order-tracking.html">Track Order</a></li>
+            </ul>
+        </nav>
+        <div class="navbar-right">
+            <a href="menu.html" class="icon" aria-label="Search menu"><i class="fas fa-search"></i></a>
+            <a href="cart.html" class="icon cart-icon" aria-label="Shopping cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+            <a href="order-now.html" class="btn order-now">Order Now</a>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1 class="section-title">Select Payment Method</h1>
+            <p class="section-subtitle">Frontend demonstration mode: digital wallets simulate gateway confirmation.</p>
+        </section>
+
+        <div class="container">
+            <div class="checkout-container">
+                <section class="checkout-form payment-methods">
+                    <h2>Payment Options</h2>
+                    <p style="font-size:0.86rem;color:var(--muted);margin-bottom:1.25rem;">
+                        Total Payable: <strong id="pay-amount-display" style="color:var(--secondary);">NPR 0</strong>
+                    </p>
+                    <div class="delivery-options">
+                        <div class="card-select" data-method="esewa">
+                            <div class="card-select-icon" style="color:#60bb46;background:rgba(96,187,70,0.12);"><i class="fas fa-wallet"></i></div>
+                            <div class="card-info">
+                                <h4>eSewa (Demo Simulation)</h4>
+                                <p>Simulated eSewa wallet checkout flow.</p>
+                            </div>
+                            <input type="radio" name="payment" value="esewa" aria-label="eSewa" />
+                        </div>
+                        <div class="card-select" data-method="khalti">
+                            <div class="card-select-icon" style="color:#5c2d91;background:rgba(92,45,145,0.12);"><i class="fas fa-mobile-alt"></i></div>
+                            <div class="card-info">
+                                <h4>Khalti (Demo Simulation)</h4>
+                                <p>Simulated Khalti digital wallet checkout flow.</p>
+                            </div>
+                            <input type="radio" name="payment" value="khalti" aria-label="Khalti" />
+                        </div>
+                        <div class="card-select" data-method="fonepay">
+                            <div class="card-select-icon" style="color:#d9232d;background:rgba(217,35,45,0.12);"><i class="fas fa-qrcode"></i></div>
+                            <div class="card-info">
+                                <h4>Fonepay (Demo Simulation)</h4>
+                                <p>Simulated Fonepay QR/mobile payment flow.</p>
+                            </div>
+                            <input type="radio" name="payment" value="fonepay" aria-label="Fonepay" />
+                        </div>
+                        <div class="card-select" data-method="cod">
+                            <div class="card-select-icon"><i class="fas fa-money-bill-wave"></i></div>
+                            <div class="card-info">
+                                <h4>Cash on Delivery</h4>
+                                <p>Pay with cash when your order arrives or at pickup.</p>
+                            </div>
+                            <input type="radio" name="payment" value="cod" aria-label="Cash on Delivery" />
+                        </div>
+                    </div>
+                    <button type="button" class="btn primary proceed-btn" id="pay-now">
+                        Confirm &amp; Place Order <i class="fas fa-check"></i>
+                    </button>
+                </section>
+
+                <aside class="order-summary" id="order-summary">
+                    <h2>Order Summary</h2>
+                    <div id="summary-items"></div>
+                    <div class="summary-item" style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">NPR 0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Delivery Charge</span>
+                        <span id="summary-delivery">NPR 0</span>
+                    </div>
+                    <div class="summary-item summary-total">
+                        <span>Total</span>
+                        <span id="summary-total">NPR 0</span>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom">&copy; 2026 IT Cafe. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toast-message"></span>
+    </div>
+</body>
+</html>

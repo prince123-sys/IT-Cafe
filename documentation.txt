@@ -1,0 +1,164 @@
+================================================================================
+IT CAFE - DEVELOPER DOCUMENTATION
+================================================================================
+Last Updated: 2026-11-26
+Tech Stack:   HTML5, CSS3 (Custom Properties, Flexbox, Grid), Vanilla JavaScript
+Currency:     NPR (Nepalese Rupee)
+
+--------------------------------------------------------------------------------
+1. PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+IT Cafe is a responsive, frontend-only restaurant ordering website. It supports:
+- Browsing popular dishes and food categories on the homepage
+- Searching, filtering by category, and sorting menu items
+- Managing a persistent shopping cart and wishlist via localStorage
+- Checkout with Nepal mobile number validation and delivery/pickup calculation
+- Simulated payment workflow (eSewa, Khalti, Fonepay, Cash on Delivery)
+- Order confirmation summary and controlled stage-by-stage order tracking
+
+--------------------------------------------------------------------------------
+2. FOLDER & FILE STRUCTURE
+--------------------------------------------------------------------------------
+IT Cafe/
+├── index.html               Homepage (Hero, Categories, Popular Items, Offers, Reviews)
+├── menu.html                Full menu with search, category filters, and sorting
+├── about.html               Restaurant story, mission, vision, and values
+├── contact.html             Contact info (placeholders), contact form, and map
+├── cart.html                Shopping cart management and order summary
+├── checkout.html            Customer info form, delivery/pickup toggle, validation
+├── payment.html             Payment method selection and demo gateway simulation
+├── order-confirmation.html  Displays finalized order receipt after checkout/payment
+├── order-now.html           Quick-entry landing page for ordering
+├── order-tracking.html      5-stage order progress tracker and order history
+│
+├── css/
+│   ├── style.css            Design tokens (:root), navbar, hero, cards, footer, toast
+│   ├── responsive.css       Media queries for mobile/tablet/desktop breakpoints
+│   ├── animations.css       Lightweight fade-up keyframes (respects reduced motion)
+│   ├── menu.css             Search bar, sort dropdown, and category filter pills
+│   ├── cart.css             Cart item rows, quantity controls, and summary card
+│   └── checkout.css         Checkout/payment layout, confirmation, and tracking styles
+│
+├── js/
+│   ├── products.js          SINGLE SOURCE OF TRUTH for all menu items (array `products`)
+│   ├── main.js              Shared utilities (localStorage helpers, cart badge, toast, navbar)
+│   ├── home.js              Renders top 4 popular items on index.html
+│   ├── menu.js              Menu filtering, search, sorting, and card rendering
+│   ├── cart.js              Cart rendering, qty +/-, remove, clear cart, totals
+│   ├── checkout.js          Form validation, delivery fee logic, pendingOrder creation
+│   ├── payment.js           Payment selection, simulated gateway (success/fail), order save
+│   ├── confirmation.js      Populates order-confirmation.html from `lastOrder`
+│   ├── tracking.js          5-stage order timeline, controlled simulation, order history
+│   └── contact.js           Contact form validation and demo submit feedback
+│
+├── assets/
+│   └── images/
+│       ├── hero/            hero-bg.jpg
+│       ├── about/           cafe-interior.jpg, chef-kitchen.jpg
+│       └── menu/            16 individual food photos (one per product in products.js)
+│
+├── image-source.txt         Image URLs and Unsplash license attribution
+└── documentation.txt        This developer guide
+
+--------------------------------------------------------------------------------
+3. DESIGN SYSTEM (css/style.css)
+--------------------------------------------------------------------------------
+CSS Variables defined in :root:
+- --primary:    #24150F  (Dark Espresso Brown - headings, navbar brand, footer)
+- --secondary:  #E87532  (Warm Orange - primary CTAs, prices, active states)
+- --background: #FFF9F2  (Warm Cream - page background)
+- --white:      #FFFFFF  (Cards, navbar, forms)
+- --text:       #29201C  (Body copy)
+- --muted:      #777777  (Secondary labels, descriptions)
+
+Fonts:
+- Headings: 'Playfair Display', serif
+- Body/UI:  'Poppins', sans-serif
+
+--------------------------------------------------------------------------------
+4. DATA FLOW & LOCALSTORAGE KEYS
+--------------------------------------------------------------------------------
+All client-side state is stored in `localStorage` using safe JSON helpers in `js/main.js`:
+
+1. `cart` (Object: { [productId]: quantity })
+   - Example: { "1": 2, "6": 1 }
+   - Updated via `saveCart(cart)` which automatically refreshes `#cart-count`.
+
+2. `wishlist` (Array of product IDs)
+   - Example: [1, 4, 14]
+
+3. `pendingOrder` (Object)
+   - Created in `js/checkout.js` when clicking "Proceed to Payment".
+   - Contains: `id`, `date`, `customer`, `delivery` ({ type, charge }), `items`, `subtotal`, `total`.
+   - Removed once payment is finalized in `js/payment.js`.
+
+4. `lastOrder` (Object)
+   - Set in `js/payment.js` after payment confirmation / COD.
+   - Read by `order-confirmation.html` (`js/confirmation.js`) and `order-tracking.html` (`js/tracking.js`).
+
+5. `orders` (Array of Order Objects)
+   - Stores all completed orders for Order History and Reorder functionality.
+
+--------------------------------------------------------------------------------
+5. HOW TO ADD OR EDIT MENU ITEMS
+--------------------------------------------------------------------------------
+1. Add the food image to `assets/images/menu/` (recommended: 800px width, JPG/WebP).
+2. Open `js/products.js` and add/edit an object in the `products` array:
+   {
+     id: 17,
+     name: 'Item Name',
+     category: 'Pizza', // Must match a category button in menu.html if filterable
+     price: 250,        // Number in NPR
+     description: 'Short appetizing description.',
+     image: 'assets/images/menu/item-name.jpg',
+     rating: 4.5,
+     popularity: 75,
+     available: true
+   }
+3. Do NOT duplicate the `products` array in any other JS file. `home.js`, `menu.js`,
+   `cart.js`, and `checkout.js` all read from `js/products.js`.
+
+--------------------------------------------------------------------------------
+6. CHECKOUT, PAYMENT & TRACKING RULES
+--------------------------------------------------------------------------------
+- Delivery Charges (`js/checkout.js`):
+  * Home Delivery (`data-type="home"`): NPR 50 (requires Address and City)
+  * Restaurant Pickup (`data-type="pickup"`): NPR 0 (hides Address and City fields)
+- Phone Validation:
+  * Nepal mobile format: `/^(?:\+?977[-\s]?)?9[678]\d{8}$/`
+- Payment (`js/payment.js`):
+  * eSewa, Khalti, and Fonepay run a frontend demo simulation modal allowing both
+    "Simulate Successful Payment" and "Simulate Failed Payment" testing.
+  * Cash on Delivery finalizes immediately with status "Pay on Delivery".
+- Order Tracking (`js/tracking.js`):
+  * 5 Stages: Order Placed -> Order Confirmed -> Preparing Food ->
+    (Ready for Pickup / Out for Delivery) -> Delivered.
+  * Uses a manual "Simulate Next Stage" button so status updates are realistic
+    and persisted to `localStorage` rather than auto-advancing every few seconds.
+
+--------------------------------------------------------------------------------
+7. BACKEND INTEGRATION ROADMAP (FUTURE WORK)
+--------------------------------------------------------------------------------
+When connecting a backend server (Node.js/Express, Django, Laravel, etc.):
+1. Replace `js/products.js` static array with an API fetch (`GET /api/products`).
+2. Move cart/order creation to `POST /api/orders` so order IDs and totals are
+   validated server-side.
+3. Integrate official merchant SDKs/APIs for eSewa, Khalti, and Fonepay using
+   server-side secret keys and callback verification endpoints.
+4. Connect `js/tracking.js` to `GET /api/orders/:id` (or WebSockets) controlled by
+   an admin kitchen dashboard.
+5. Replace placeholder contact details in `index.html` and `contact.html` with
+   real business info, and wire `contact-form` to `POST /api/contact`.
+
+--------------------------------------------------------------------------------
+8. RUNNING THE PROJECT LOCALLY
+--------------------------------------------------------------------------------
+Option A (Recommended - Local HTTP Server):
+  cd "path/to/IT Cafe"
+  python -m http.server 8000
+  Then open http://localhost:8000 in your browser.
+
+Option B (VS Code):
+  Install the "Live Server" extension, right-click `index.html`, and click
+  "Open with Live Server".
+================================================================================

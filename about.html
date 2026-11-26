@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Cafe | About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo"><i class="fas fa-utensils" style="color:var(--secondary);"></i> IT <span>Cafe</span></a>
+        </div>
+        <nav class="navbar-center" aria-label="Primary Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="order-tracking.html">Track Order</a></li>
+            </ul>
+        </nav>
+        <div class="navbar-right">
+            <a href="menu.html" class="icon" aria-label="Search menu"><i class="fas fa-search"></i></a>
+            <a href="cart.html" class="icon cart-icon" aria-label="Shopping cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+            <a href="order-now.html" class="btn order-now">Order Now</a>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <span class="section-badge">Our Identity</span>
+            <h1 class="section-title">About IT Cafe</h1>
+            <p class="section-subtitle">Where great food, specialty coffee, and creative minds meet.</p>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem;align-items:center;">
+                    <div>
+                        <span class="section-badge">Our Story</span>
+                        <h2 class="section-title">Crafted with Passion &amp; Warmth</h2>
+                        <p style="margin-bottom:1rem;color:var(--text);">
+                            IT Cafe began with a simple idea: create a welcoming neighborhood cafe where students, remote professionals, and families can enjoy freshly cooked meals without compromise.
+                        </p>
+                        <p style="margin-bottom:1.5rem;color:var(--muted);">
+                            From hand-stretched pizzas and sizzling chowmein to classic Nepali momos and chilled cold coffee, every recipe is prepared fresh when you order.
+                        </p>
+                        <a href="menu.html" class="btn primary">Explore Our Menu</a>
+                    </div>
+                    <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);">
+                        <img src="assets/images/about/cafe-interior.jpg" alt="IT Cafe warm interior dining space" style="width:100%;height:340px;object-fit:cover;" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+            <div class="container">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem;align-items:center;">
+                    <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);">
+                        <img src="assets/images/about/chef-kitchen.jpg" alt="Freshly prepared dishes in IT Cafe kitchen" style="width:100%;height:340px;object-fit:cover;" />
+                    </div>
+                    <div>
+                        <div style="margin-bottom:1.75rem;">
+                            <span class="section-badge">Our Mission</span>
+                            <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">Freshness in Every Bite</h3>
+                            <p style="color:var(--muted);">To serve hygienic, flavorful, and affordable meals made from fresh daily ingredients with fast, dependable service.</p>
+                        </div>
+                        <div>
+                            <span class="section-badge">Our Vision</span>
+                            <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">Your Favorite Everyday Cafe</h3>
+                            <p style="color:var(--muted);">To become the community's most trusted dining and online ordering destination for comfort food and coffee.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Why Choose Us</span>
+                    <h2 class="section-title">The IT Cafe Difference</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-award"></i></div>
+                        <h3>Quality Standards</h3>
+                        <p>Strict kitchen hygiene and consistent portion sizes on every order.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                        <h3>Prompt Preparation</h3>
+                        <p>Efficient kitchen workflow so your food arrives hot and on time.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                        <h3>Customer First</h3>
+                        <p>Easy customization via order notes and responsive support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom">&copy; 2026 IT Cafe. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toast-message"></span>
+    </div>
+</body>
+</html>

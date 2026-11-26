@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Cafe | Checkout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/checkout.css" />
+    <script src="js/products.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo"><i class="fas fa-utensils" style="color:var(--secondary);"></i> IT <span>Cafe</span></a>
+        </div>
+        <nav class="navbar-center" aria-label="Primary Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="order-tracking.html">Track Order</a></li>
+            </ul>
+        </nav>
+        <div class="navbar-right">
+            <a href="menu.html" class="icon" aria-label="Search menu"><i class="fas fa-search"></i></a>
+            <a href="cart.html" class="icon cart-icon" aria-label="Shopping cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+            <a href="order-now.html" class="btn order-now">Order Now</a>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1 class="section-title">Checkout</h1>
+            <p class="section-subtitle">Enter your delivery details and choose how you would like to receive your order.</p>
+        </section>
+
+        <div class="container">
+            <div class="checkout-container">
+                <section class="checkout-form">
+                    <h2>Customer Information</h2>
+                    <form id="checkout-form" novalidate>
+                        <div class="form-group">
+                            <label for="full-name">Full Name *</label>
+                            <input type="text" id="full-name" placeholder="e.g. Aarav Shrestha" required />
+                            <span class="error-msg" id="error-name"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Nepal Mobile Number *</label>
+                            <input type="tel" id="phone" placeholder="e.g. 9801234567" required />
+                            <span class="error-msg" id="error-phone"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" placeholder="e.g. you@example.com" required />
+                            <span class="error-msg" id="error-email"></span>
+                        </div>
+
+                        <h3>Delivery Method</h3>
+                        <div class="delivery-options" id="delivery-options">
+                            <div class="card-select active" data-type="home" data-charge="50">
+                                <div class="card-select-icon"><i class="fas fa-motorcycle"></i></div>
+                                <div class="card-info">
+                                    <h4>Home Delivery</h4>
+                                    <p>Delivered to your doorstep. Charge: NPR 50</p>
+                                </div>
+                                <input type="radio" name="delivery" value="home" checked aria-label="Home Delivery" />
+                            </div>
+                            <div class="card-select" data-type="pickup" data-charge="0">
+                                <div class="card-select-icon"><i class="fas fa-store"></i></div>
+                                <div class="card-info">
+                                    <h4>Restaurant Pickup</h4>
+                                    <p>Collect directly from IT Cafe counter. Charge: NPR 0</p>
+                                </div>
+                                <input type="radio" name="delivery" value="pickup" aria-label="Restaurant Pickup" />
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="address-group" style="margin-top:1.25rem;">
+                            <label for="address">Complete Delivery Address *</label>
+                            <textarea id="address" rows="3" placeholder="Street name, ward no., landmark..."></textarea>
+                            <span class="error-msg" id="error-address"></span>
+                        </div>
+
+                        <div class="form-group" id="city-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" placeholder="e.g. Kathmandu" />
+                            <span class="error-msg" id="error-city"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="instructions">Additional Instructions (Optional)</label>
+                            <textarea id="instructions" rows="2" placeholder="Spice level, ring bell, cutlery request..."></textarea>
+                        </div>
+                    </form>
+                    <button type="button" class="btn primary proceed-btn" id="proceed-payment">
+                        Proceed to Payment <i class="fas fa-arrow-right"></i>
+                    </button>
+                </section>
+
+                <aside class="order-summary" id="order-summary">
+                    <h2>Order Summary</h2>
+                    <div id="summary-items"></div>
+                    <div class="summary-item" style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+                        <span>Delivery Method</span>
+                        <strong id="summary-method">Home Delivery</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">NPR 0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Delivery Charge</span>
+                        <span id="summary-delivery">NPR 0</span>
+                    </div>
+                    <div class="summary-item summary-total">
+                        <span>Total</span>
+                        <span id="summary-total">NPR 0</span>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom">&copy; 2026 IT Cafe. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toast-message"></span>
+    </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+IT Cafe - Image Sources & License Information
+=============================================
+All images were sourced from Unsplash (https://unsplash.com) under the Unsplash License
+(free for commercial and non-commercial use, no permission needed, attribution appreciated).
+
+Hero Image:
+- assets/images/hero/hero-bg.jpg
+  Source: https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=80
+  License: Unsplash License
+
+About Page Images:
+- assets/images/about/cafe-interior.jpg
+  Source: https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1000&q=80
+  License: Unsplash License
+- assets/images/about/chef-kitchen.jpg
+  Source: https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&q=80
+  License: Unsplash License
+
+Menu Item Images:
+1. Chicken Pizza - assets/images/menu/chicken-pizza.jpg
+   Source: https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80
+   License: Unsplash License
+
+2. Cheese Pizza - assets/images/menu/cheese-pizza.jpg
+   Source: https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80
+   License: Unsplash License
+
+3. Veg Pizza - assets/images/menu/veg-pizza.jpg
+   Source: https://images.unsplash.com/photo-1511689660979-10d2b1aada49?w=800&q=80
+   License: Unsplash License
+
+4. Chicken Burger - assets/images/menu/chicken-burger.jpg
+   Source: https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80
+   License: Unsplash License
+
+5. Cheese Burger - assets/images/menu/cheese-burger.jpg
+   Source: https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=80
+   License: Unsplash License
+
+6. Steam Momo - assets/images/menu/steam-momo.jpg
+   Source: https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=800&q=80
+   License: Unsplash License
+
+7. Fried Momo - assets/images/menu/fried-momo.jpg
+   Source: https://images.unsplash.com/photo-1626776876729-bab4369a5a5a?w=800&q=80
+   License: Unsplash License
+
+8. Chicken C-Momo - assets/images/menu/chicken-c-momo.jpg
+   Source: https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?w=800&q=80
+   License: Unsplash License
+
+9. Veg Chowmein - assets/images/menu/veg-chowmein.jpg
+   Source: https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=80
+   License: Unsplash License
+
+10. Chicken Chowmein - assets/images/menu/chicken-chowmein.jpg
+    Source: https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&q=80
+    License: Unsplash License
+
+11. French Fries - assets/images/menu/french-fries.jpg
+    Source: https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=80
+    License: Unsplash License
+
+12. Chicken Nuggets - assets/images/menu/chicken-nuggets.jpg
+    Source: https://images.unsplash.com/photo-1562967914-608f82629710?w=800&q=80
+    License: Unsplash License
+
+13. Sandwich - assets/images/menu/sandwich.jpg
+    Source: https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800&q=80
+    License: Unsplash License
+
+14. Cold Coffee - assets/images/menu/cold-coffee.jpg
+    Source: https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=80
+    License: Unsplash License
+
+15. Milkshake - assets/images/menu/milkshake.jpg
+    Source: https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800&q=80
+    License: Unsplash License
+
+16. Soft Drinks - assets/images/menu/soft-drinks.jpg
+    Source: https://images.unsplash.com/photo-1581006852262-e4307cf6283a?w=800&q=80
+    License: Unsplash License

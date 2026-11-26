@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Cafe | Fresh Food &amp; Cozy Vibes</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <script src="js/products.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/home.js" defer></script>
+</head>
+
+<body>
+    <header class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo"><i class="fas fa-utensils" style="color:var(--secondary);"></i> IT
+                <span>Cafe</span></a>
+        </div>
+        <nav class="navbar-center" aria-label="Primary Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="order-tracking.html">Track Order</a></li>
+            </ul>
+        </nav>
+        <div class="navbar-right">
+            <a href="menu.html" class="icon" aria-label="Search menu"><i class="fas fa-search"></i></a>
+            <a href="cart.html" class="icon cart-icon" aria-label="Shopping cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+            <a href="order-now.html" class="btn order-now">Order Now</a>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-inner">
+                <div class="hero-left fade-up">
+                    <span class="badge">WELCOME TO IT CAFE</span>
+                    <h1>Delicious Moments, Delivered Fresh.</h1>
+                    <p>Handcrafted pizzas, juicy burgers, authentic Himalayan momos, and refreshing beverages prepared
+                        fresh to order every single day.</p>
+                    <div class="hero-buttons">
+                        <a href="menu.html" class="btn primary"><i class="fas fa-book-open"></i> Explore Menu</a>
+                        <a href="order-now.html" class="btn secondary"><i class="fas fa-bolt"></i> Order Now</a>
+                    </div>
+                </div>
+                <div class="hero-card fade-up">
+                    <h3>Today's Kitchen Highlights</h3>
+                    <p style="font-size:0.9rem;color:rgba(255,255,255,0.85);">Fast delivery across the city or quick
+                        pickup straight from our kitchen counter.</p>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <strong>16+</strong>
+                            <span>Signature Dishes</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>NPR 50</strong>
+                            <span>Flat Home Delivery</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>Free</strong>
+                            <span>Restaurant Pickup</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>4.6&#9733;</strong>
+                            <span>Customer Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Food Categories -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Browse Categories</span>
+                    <h2 class="section-title">Explore What You Crave</h2>
+                    <p class="section-subtitle">Select a category to jump straight into our freshly prepared dishes.</p>
+                </div>
+                <div class="categories-grid">
+                    <a href="menu.html?category=Pizza" class="category-card">
+                        <i class="fas fa-pizza-slice"></i>
+                        <h3>Pizza</h3>
+                        <span>3 Varieties</span>
+                    </a>
+                    <a href="menu.html?category=Burger" class="category-card">
+                        <i class="fas fa-hamburger"></i>
+                        <h3>Burgers</h3>
+                        <span>2 Varieties</span>
+                    </a>
+                    <a href="menu.html?category=Momo" class="category-card">
+                        <i class="fas fa-cookie-bite"></i>
+                        <h3>Momo</h3>
+                        <span>3 Varieties</span>
+                    </a>
+                    <a href="menu.html?category=Chowmein" class="category-card">
+                        <i class="fas fa-bacon"></i>
+                        <h3>Chowmein</h3>
+                        <span>2 Varieties</span>
+                    </a>
+                    <a href="menu.html?category=Snacks" class="category-card">
+                        <i class="fas fa-french-fries"></i>
+                        <h3>Snacks</h3>
+                        <span>3 Varieties</span>
+                    </a>
+                    <a href="menu.html?category=Drinks" class="category-card">
+                        <i class="fas fa-mug-hot"></i>
+                        <h3>Drinks</h3>
+                        <span>3 Varieties</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Items -->
+        <section class="section" style="padding-top:1rem;">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Customer Favorites</span>
+                    <h2 class="section-title">Popular Dishes</h2>
+                    <p class="section-subtitle">Most ordered items by our regular guests at IT Cafe.</p>
+                </div>
+                <div class="product-grid" id="popular-grid"></div>
+                <div style="text-align:center;margin-top:2.25rem;">
+                    <a href="menu.html" class="btn outline">View Full Menu <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose IT Cafe -->
+        <section class="section"
+            style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Our Promise</span>
+                    <h2 class="section-title">Why Choose IT Cafe?</h2>
+                    <p class="section-subtitle">Quality ingredients, honest pricing in NPR, and warm hospitality.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                        <h3>Fresh Ingredients</h3>
+                        <p>Every dish is cooked to order using locally sourced vegetables, quality meats, and aromatic
+                            spices.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                        <h3>Reliable Delivery</h3>
+                        <p>Flat NPR 50 home delivery or zero-fee restaurant pickup with live order stage tracking.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-wallet"></i></div>
+                        <h3>Easy Payments</h3>
+                        <p>Supports Cash on Delivery and digital wallet workflows for eSewa, Khalti, and Fonepay.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-wifi"></i></div>
+                        <h3>Tech-Friendly Space</h3>
+                        <p>Designed for students, developers, and food lovers looking for great meals and cozy vibes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Offers -->
+        <section class="section offers-section" id="offers">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Limited Deals</span>
+                    <h2 class="section-title">Special Offers</h2>
+                    <p class="section-subtitle">Save more on your favorite combos and pickup orders.</p>
+                </div>
+                <div class="offers-grid">
+                    <div class="offer-card">
+                        <div>
+                            <span class="offer-tag">PICKUP SPECIAL</span>
+                            <h3>Zero Delivery Fee</h3>
+                            <p>Choose Restaurant Pickup at checkout and pay NPR 0 delivery charge on any order size.</p>
+                        </div>
+                        <a href="menu.html" class="btn primary">Order for Pickup</a>
+                    </div>
+                    <div class="offer-card">
+                        <div>
+                            <span class="offer-tag">MOMO &amp; DRINK</span>
+                            <h3>Momo Lover's Treat</h3>
+                            <p>Pair our signature Chicken C-Momo with a chilled Cold Coffee for an unbeatable afternoon
+                                snack.</p>
+                        </div>
+                        <a href="menu.html?category=Momo" class="btn primary">Explore Momos</a>
+                    </div>
+                    <div class="offer-card">
+                        <div>
+                            <span class="offer-tag">WEEKEND PIZZA</span>
+                            <h3>Fresh Oven Pizzas</h3>
+                            <p>Enjoy Chicken, Cheese, or Veg Pizza baked fresh with golden mozzarella starting at NPR
+                                350.</p>
+                        </div>
+                        <a href="menu.html?category=Pizza" class="btn primary">Explore Pizzas</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Reviews</span>
+                    <h2 class="section-title">What Our Customers Say</h2>
+                    <p class="section-subtitle">Honest feedback from guests who dine and order with us.</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p>"The Chicken C-Momo and Cold Coffee are my go-to study fuel. Always arrives hot and well
+                            packed."</p>
+                        <div class="testimonial-author">&mdash; Aarav Shrestha</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p>"Clean menu, transparent NPR pricing, and super easy ordering. The Chicken Pizza crust is
+                            fantastic."</p>
+                        <div class="testimonial-author">&mdash; Priya Gurung</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p>"Love the pickup option when I am nearby. Quick preparation and friendly service every time."
+                        </p>
+                        <div class="testimonial-author">&mdash; Bikash Thapa</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>IT <span style="color:var(--secondary);">Cafe</span></h3>
+                    <p>Freshly prepared comfort food, specialty coffee, and warm hospitality for dine-in, pickup, and
+                        delivery.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ordering</h4>
+                    <ul>
+                        <li><a href="order-now.html">Order Now</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                        <li><a href="checkout.html">Checkout</a></li>
+                        <li><a href="order-tracking.html">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact (Placeholder)</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> [Placeholder Street, Kathmandu, Nepal]</li>
+                        <li><i class="fas fa-phone"></i> [+977-9800000000]</li>
+                        <li><i class="fas fa-envelope"></i> [contact@itcafe-example.com]</li>
+                        <li><i class="fas fa-clock"></i> Daily: 8:00 AM &ndash; 10:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 IT Cafe. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toast-message"></span>
+    </div>
+</body>
+
+</html>
